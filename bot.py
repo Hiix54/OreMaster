@@ -18,9 +18,9 @@ def get_db_connection():
         os.makedirs(db_dir, exist_ok=True)
     return sqlite3.connect(DB_PATH)
 
-# Set to None for global multi-server deployment, or set your Guild ID for instant local testing
+# Set GUILD_ID in .env for instant local server testing, or leave un-set for global multi-server sync
 raw_guild = os.getenv("GUILD_ID")
-GUILD_ID = int(raw_guild) if raw_guild and raw_guild.isdigit() else 805516002032353280 
+GUILD_ID = int(raw_guild) if raw_guild and raw_guild.isdigit() else None 
 
 # --- COMMODITIES A – L (24 ITEMS) ---
 COMMODITIES_A_L = [
